@@ -6,12 +6,17 @@ on:
       - "hotfix/**"
     paths-ignore:
       - ".github/**"
-      - "!.github/workflows/ci.yml"
+      - "!.github/workflows/**"
+      - "!.github/dependabot.yml"
+      - "!.github/codeql/**"
       - ".gitignore"
       - "docs/**"
       - "README.md"
       - "LICENSE"
   pull_request:
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -25,6 +30,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           fetch-depth: 0 # for posts's lastmod
+          persist-credentials: false
 
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
@@ -33,7 +39,7 @@ jobs:
           bundler-cache: true
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version-file: ".nvmrc"
           cache: "npm"
@@ -42,6 +48,25 @@ jobs:
         env:
           NODE_OPTIONS: --max-old-space-size=4096
         run: npm ci --no-audit --no-fund && npm run build
+
+      - name: Check SCSS lint against tracked baseline
+        run: |
+          ./node_modules/.bin/stylelint '_sass/**/*.scss' --formatter json --output-file "$RUNNER_TEMP/stylelint-report.json" || {
+            code=$?
+            test "$code" = 2 || exit "$code"
+          }
+          node tools/check-stylelint-baseline.mjs "$RUNNER_TEMP/stylelint-report.json"
+
+      - name: Test commit conventions
+        run: |
+          printf '%s\n' 'fix: verify commit validation' | ./node_modules/.bin/commitlint
+          if printf '%s\n' 'invalid commit message' | ./node_modules/.bin/commitlint; then
+            echo "Invalid commit accepted" >&2
+            exit 1
+          fi
+
+      - name: Test release dry run (local fixture only)
+        run: bash tools/test-release-dry-run.sh
 
       - name: Check post front matter
         run: node tools/check-frontmatter.mjs
