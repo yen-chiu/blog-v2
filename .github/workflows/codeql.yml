@@ -3,9 +3,15 @@ name: "CodeQL"
 on:
   push:
     branches: ["master"]
-    paths: ["_javascript/**/*.js"]
+    paths:
+      - "_javascript/**/*.js"
+      - ".github/workflows/codeql.yml"
+      - ".github/codeql/**"
   pull_request:
-    paths: ["_javascript/**/*.js"]
+    paths:
+      - "_javascript/**/*.js"
+      - ".github/workflows/codeql.yml"
+      - ".github/codeql/**"
 
 jobs:
   analyze:

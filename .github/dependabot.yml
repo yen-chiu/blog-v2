@@ -37,6 +37,21 @@ updates:
     labels:
       - "dependencies"
 
+    # Keep compatible tooling families in the same update PR.
+    groups:
+      commitlint:
+        patterns:
+          - "@commitlint/*"
+      stylelint:
+        patterns:
+          - "stylelint"
+          - "stylelint-*"
+      semantic-release:
+        patterns:
+          - "semantic-release"
+          - "@semantic-release/*"
+          - "conventional-changelog-conventionalcommits"
+
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
