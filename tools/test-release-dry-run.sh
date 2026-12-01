@@ -9,7 +9,8 @@ export GIT_CONFIG_NOSYSTEM=1
 export GIT_CONFIG_GLOBAL=/dev/null
 export GIT_TERMINAL_PROMPT=0
 unset GH_TOKEN GITHUB_TOKEN NPM_TOKEN NODE_AUTH_TOKEN GEM_HOST_API_KEY || true
-git init --bare --quiet "$fixture/remote.git"
+mkdir -p "$fixture/home"
+git init --bare --quiet -b main "$fixture/remote.git"
 git init --quiet -b main "$fixture/work"
 cd "$fixture/work"
 git config user.name "Release smoke test"
@@ -34,8 +35,11 @@ git commit --quiet -m "chore: initialize release fixture"
 git tag v1.0.0
 git commit --quiet --allow-empty -m "fix: verify release analysis"
 git push --quiet --tags origin main
-"$root/node_modules/.bin/semantic-release" --dry-run --no-ci --repository-url "$fixture/remote.git" 2>&1 | tee "$fixture/dry-run.log"
-grep -F "1.0.1" "$fixture/dry-run.log"
+env -i PATH="$PATH" HOME="$fixture/home" LANG=C.UTF-8 \
+  GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0 \
+  "$root/node_modules/.bin/semantic-release" --dry-run --no-ci --repository-url "$fixture/remote.git" 2>&1 | tee "$fixture/dry-run.log"
+grep -F "The next release version is 1.0.1" "$fixture/dry-run.log"
+grep -F "verify release analysis" "$fixture/dry-run.log"
 if git rev-parse --verify refs/tags/v1.0.1 >/dev/null 2>&1 || git --git-dir="$fixture/remote.git" rev-parse --verify refs/tags/v1.0.1 >/dev/null 2>&1; then
   echo "Dry run unexpectedly created a release tag" >&2
   exit 1
