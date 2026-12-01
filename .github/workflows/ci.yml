@@ -43,6 +43,9 @@ jobs:
           NODE_OPTIONS: --max-old-space-size=4096
         run: npm ci --no-audit --no-fund && npm run build
 
+      - name: Test release dry run (local fixture only)
+        run: bash tools/test-release-dry-run.sh
+
       - name: Check post front matter
         run: node tools/check-frontmatter.mjs
 

@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# Test the release analysis and notes generation in a disposable local Git repo.
+# Never use the real production branch, credentials, publishing hooks or remote.
+set -euo pipefail
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+fixture="$(mktemp -d "$root/.release-smoke.XXXXXX")"
+trap 'rm -rf "$fixture"' EXIT
+export GIT_CONFIG_NOSYSTEM=1
+export GIT_CONFIG_GLOBAL=/dev/null
+export GIT_TERMINAL_PROMPT=0
+unset GH_TOKEN GITHUB_TOKEN NPM_TOKEN NODE_AUTH_TOKEN GEM_HOST_API_KEY || true
+git init --bare --quiet "$fixture/remote.git"
+git init --quiet -b main "$fixture/work"
+cd "$fixture/work"
+git config user.name "Release smoke test"
+git config user.email "release-smoke@example.invalid"
+git remote add origin "$fixture/remote.git"
+cat > package.json <<'JSON'
+{
+  "name": "release-smoke-fixture",
+  "version": "1.0.0",
+  "private": true,
+  "release": {
+    "branches": ["main"],
+    "plugins": [
+      ["@semantic-release/commit-analyzer", {"preset": "conventionalcommits"}],
+      ["@semantic-release/release-notes-generator", {"preset": "conventionalcommits"}]
+    ]
+  }
+}
+JSON
+git add package.json
+git commit --quiet -m "chore: initialize release fixture"
+git tag v1.0.0
+git commit --quiet --allow-empty -m "fix: verify release analysis"
+git push --quiet --tags origin main
+"$root/node_modules/.bin/semantic-release" --dry-run --no-ci --repository-url "$fixture/remote.git" 2>&1 | tee "$fixture/dry-run.log"
+grep -F "1.0.1" "$fixture/dry-run.log"
+if git rev-parse --verify refs/tags/v1.0.1 >/dev/null 2>&1 || git --git-dir="$fixture/remote.git" rev-parse --verify refs/tags/v1.0.1 >/dev/null 2>&1; then
+  echo "Dry run unexpectedly created a release tag" >&2
+  exit 1
+fi
