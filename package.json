@@ -33,7 +33,7 @@
   },
   "devDependencies": {
     "@babel/core": "^7.24.6",
-    "@babel/plugin-transform-class-properties": "^7.24.6",
+    "@babel/plugin-transform-class-properties": "^8.0.1",
     "@babel/preset-env": "^7.24.6",
     "@commitlint/cli": "21.2.4",
     "@commitlint/config-conventional": "21.2.4",
