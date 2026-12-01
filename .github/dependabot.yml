@@ -37,6 +37,22 @@ updates:
     labels:
       - "dependencies"
 
+    # Routine version updates: keep validated major versions; review major migrations manually.
+    # SemVer update-type ignores do not disable Dependabot security updates.
+    ignore:
+      - dependency-name: "@commitlint/*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "stylelint"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "stylelint-*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "semantic-release"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@semantic-release/*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "conventional-changelog-conventionalcommits"
+        update-types: ["version-update:semver-major"]
+
     # Keep compatible tooling families in the same update PR.
     groups:
       commitlint:
