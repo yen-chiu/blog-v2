@@ -43,6 +43,14 @@ jobs:
           NODE_OPTIONS: --max-old-space-size=4096
         run: npm ci --no-audit --no-fund && npm run build
 
+      - name: Check SCSS lint against tracked baseline
+        run: |
+          ./node_modules/.bin/stylelint '_sass/**/*.scss' --formatter json --output-file "$RUNNER_TEMP/stylelint-report.json" || {
+            code=$?
+            test "$code" = 2 || exit "$code"
+          }
+          node tools/check-stylelint-baseline.mjs "$RUNNER_TEMP/stylelint-report.json"
+
       - name: Test commit conventions
         run: |
           printf '%s\n' 'fix: verify commit validation' | ./node_modules/.bin/commitlint
@@ -59,85 +67,3 @@ jobs:
 
       - name: Test Site
         run: bash tools/test.sh
-
-  stylelint-candidate:
-    # Temporary read-only migration test; no source edits or publication.
-    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'chore/dependency-modernization'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    env:
-      HUSKY: "0"
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version-file: ".nvmrc"
-      - name: Measure existing SCSS lint baseline
-        run: |
-          npm ci --no-audit --no-fund
-          ./node_modules/.bin/stylelint '_sass/**/*.scss' --formatter json --output-file "$RUNNER_TEMP/stylelint-before.json" || {
-            code=$?
-            test "$code" = 2 || exit "$code"
-          }
-          node -e 'const r=require(process.env.RUNNER_TEMP+"/stylelint-before.json"); console.log("Baseline diagnostics:",r.flatMap(x=>x.warnings).length)'
-      - name: Resolve Stylelint and SCSS config together
-        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund --save-dev --save-exact stylelint@17.16.0 stylelint-config-standard-scss@17.0.0
-      - name: Verify reproducible install and migrated lint
-        run: |
-          npm ci --no-audit --no-fund
-          ./node_modules/.bin/stylelint '_sass/**/*.scss' --formatter json --output-file "$RUNNER_TEMP/stylelint-after.json" || {
-            code=$?
-            test "$code" = 2 || exit "$code"
-          }
-          node <<'NODE'
-          const fs = require('node:fs');
-          for (const stage of ['before','after']) {
-            const report=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+'/stylelint-'+stage+'.json','utf8'));
-            const summary={};
-            for(const file of report) for(const warning of file.warnings) summary[warning.rule]=(summary[warning.rule]||0)+1;
-            console.log('STYLELINT_'+stage.toUpperCase(),JSON.stringify(summary));
-            if(stage==='after') for(const file of report) for(const warning of file.warnings) console.log('LINT_DIAGNOSTIC',JSON.stringify({file:file.source,line:warning.line,column:warning.column,rule:warning.rule,text:warning.text}));
-          }
-          NODE
-          node tools/check-stylelint-baseline.mjs "$RUNNER_TEMP/stylelint-after.json"
-      - name: Recheck build and previously migrated tools
-        run: |
-          npm run build
-          printf '%s\n' 'fix: verify commit validation' | ./node_modules/.bin/commitlint
-          if printf '%s\n' 'invalid commit message' | ./node_modules/.bin/commitlint; then
-            exit 1
-          fi
-          bash tools/test-release-dry-run.sh
-      - name: Export verified candidate dependency files
-        run: |
-          node <<'NODE'
-          const fs = require('node:fs');
-          const cp = require('node:child_process');
-          for (const name of ['package.json','package-lock.json']) {
-            const s=fs.readFileSync(name,'utf8');
-            const manifest=JSON.parse(s);
-            for (const p of Object.values(manifest.packages||{})) {
-              if(p.resolved&&!p.resolved.startsWith('https://registry.npmjs.org/')) throw Error('Unexpected package registry');
-            }
-            console.log('CANDIDATE_HASH '+name+' '+cp.execFileSync('git',['hash-object',name],{encoding:'utf8'}).trim());
-            for(let i=0;i<s.length;i+=1500) console.log('CANDIDATE_CHUNK '+name+' '+i+' '+JSON.stringify(s.slice(i,i+1500)));
-          }
-          NODE
-      - uses: actions/upload-artifact@v7
-        with:
-          name: stylelint-verified-dependencies
-          path: |
-            package.json
-            package-lock.json
-          retention-days: 3
-      - uses: actions/upload-artifact@v7
-        if: always()
-        with:
-          name: stylelint-migration-diagnostics
-          path: |
-            ${{ runner.temp }}/stylelint-before.json
-            ${{ runner.temp }}/stylelint-after.json
-          retention-days: 3
