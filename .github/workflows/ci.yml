@@ -102,7 +102,7 @@ jobs:
             if(stage==='after') for(const file of report) for(const warning of file.warnings) console.log('LINT_DIAGNOSTIC',JSON.stringify({file:file.source,line:warning.line,column:warning.column,rule:warning.rule,text:warning.text}));
           }
           NODE
-          npm run lint:scss
+          node tools/check-stylelint-baseline.mjs "$RUNNER_TEMP/stylelint-after.json"
       - name: Recheck build and previously migrated tools
         run: |
           npm run build

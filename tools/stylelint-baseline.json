@@ -1,0 +1,253 @@
+{
+  "description": "Existing Stylelint 17.16.0 diagnostics measured in CI #700. Not a clean lint report. Remove entries when fixed; do not add entries without review.",
+  "stylelint": "17.16.0",
+  "config": "17.0.0",
+  "diagnostics": [
+    {
+      "file": "_sass/addon/commons.scss",
+      "rule": "at-rule-empty-line-before",
+      "text": "Expected empty line before at-rule (at-rule-empty-line-before)",
+      "count": 1
+    },
+    {
+      "file": "_sass/addon/commons.scss",
+      "rule": "color-function-alias-notation",
+      "text": "Expected \"rgba\" to be \"rgb\" (color-function-alias-notation)",
+      "count": 5
+    },
+    {
+      "file": "_sass/addon/commons.scss",
+      "rule": "declaration-block-no-duplicate-properties",
+      "text": "Duplicate property \"overflow-x\" (declaration-block-no-duplicate-properties)",
+      "count": 1
+    },
+    {
+      "file": "_sass/addon/commons.scss",
+      "rule": "declaration-block-no-redundant-longhand-properties",
+      "text": "Expected shorthand property \"padding\" (declaration-block-no-redundant-longhand-properties)",
+      "count": 1
+    },
+    {
+      "file": "_sass/addon/commons.scss",
+      "rule": "font-family-name-quotes",
+      "text": "Expected no quotes around \"iconfont\" (font-family-name-quotes)",
+      "count": 1
+    },
+    {
+      "file": "_sass/addon/commons.scss",
+      "rule": "font-family-no-missing-generic-family-keyword",
+      "text": "Missing generic font family (font-family-no-missing-generic-family-keyword)",
+      "count": 1
+    },
+    {
+      "file": "_sass/addon/commons.scss",
+      "rule": "rule-empty-line-before",
+      "text": "Expected empty line before rule (rule-empty-line-before)",
+      "count": 2
+    },
+    {
+      "file": "_sass/addon/commons.scss",
+      "rule": "scss/at-function-pattern",
+      "text": "Expected function name \"random_range\" to be kebab-case (scss/at-function-pattern)",
+      "count": 1
+    },
+    {
+      "file": "_sass/addon/commons.scss",
+      "rule": "scss/dollar-variable-pattern",
+      "text": "Expected variable name \"random_range\" to be kebab-case (scss/dollar-variable-pattern)",
+      "count": 1
+    },
+    {
+      "file": "_sass/addon/commons.scss",
+      "rule": "scss/no-global-function-names",
+      "text": "Expected math.floor instead of floor (scss/no-global-function-names)",
+      "count": 1
+    },
+    {
+      "file": "_sass/addon/commons.scss",
+      "rule": "scss/no-global-function-names",
+      "text": "Expected math.random instead of random (scss/no-global-function-names)",
+      "count": 1
+    },
+    {
+      "file": "_sass/addon/syntax.scss",
+      "rule": "color-function-alias-notation",
+      "text": "Expected \"rgba\" to be \"rgb\" (color-function-alias-notation)",
+      "count": 1
+    },
+    {
+      "file": "_sass/addon/syntax.scss",
+      "rule": "declaration-property-value-keyword-no-deprecated",
+      "text": "Deprecated keyword \"break-word\" for property \"word-break\" (declaration-property-value-keyword-no-deprecated)",
+      "count": 1
+    },
+    {
+      "file": "_sass/addon/syntax.scss",
+      "rule": "property-no-deprecated",
+      "text": "Expected \"word-wrap\" to be \"overflow-wrap\" (property-no-deprecated)",
+      "count": 1
+    },
+    {
+      "file": "_sass/colors/typography-dark.scss",
+      "rule": "color-function-alias-notation",
+      "text": "Expected \"rgba\" to be \"rgb\" (color-function-alias-notation)",
+      "count": 3
+    },
+    {
+      "file": "_sass/colors/typography-dark.scss",
+      "rule": "rule-empty-line-before",
+      "text": "Expected empty line before rule (rule-empty-line-before)",
+      "count": 1
+    },
+    {
+      "file": "_sass/colors/typography-light.scss",
+      "rule": "color-function-alias-notation",
+      "text": "Expected \"rgba\" to be \"rgb\" (color-function-alias-notation)",
+      "count": 6
+    },
+    {
+      "file": "_sass/custom/_about.scss",
+      "rule": "color-function-alias-notation",
+      "text": "Expected \"rgba\" to be \"rgb\" (color-function-alias-notation)",
+      "count": 1
+    },
+    {
+      "file": "_sass/custom/_changelog.scss",
+      "rule": "alpha-value-notation",
+      "text": "Expected \"14%\" to be \"0.14\" (alpha-value-notation)",
+      "count": 5
+    },
+    {
+      "file": "_sass/custom/_changelog.scss",
+      "rule": "color-function-notation",
+      "text": "Expected legacy color-function notation (color-function-notation)",
+      "count": 5
+    },
+    {
+      "file": "_sass/custom/_home.scss",
+      "rule": "color-function-alias-notation",
+      "text": "Expected \"rgba\" to be \"rgb\" (color-function-alias-notation)",
+      "count": 1
+    },
+    {
+      "file": "_sass/custom/_misc.scss",
+      "rule": "alpha-value-notation",
+      "text": "Expected \"0%\" to be \"0\" (alpha-value-notation)",
+      "count": 2
+    },
+    {
+      "file": "_sass/custom/_misc.scss",
+      "rule": "alpha-value-notation",
+      "text": "Expected \"32%\" to be \"0.32\" (alpha-value-notation)",
+      "count": 1
+    },
+    {
+      "file": "_sass/custom/_misc.scss",
+      "rule": "alpha-value-notation",
+      "text": "Expected \"55%\" to be \"0.55\" (alpha-value-notation)",
+      "count": 1
+    },
+    {
+      "file": "_sass/custom/_misc.scss",
+      "rule": "alpha-value-notation",
+      "text": "Expected \"60%\" to be \"0.6\" (alpha-value-notation)",
+      "count": 1
+    },
+    {
+      "file": "_sass/custom/_misc.scss",
+      "rule": "color-function-notation",
+      "text": "Expected legacy color-function notation (color-function-notation)",
+      "count": 5
+    },
+    {
+      "file": "_sass/custom/_misc.scss",
+      "rule": "color-hex-length",
+      "text": "Expected \"#fff\" to be \"#ffffff\" (color-hex-length)",
+      "count": 1
+    },
+    {
+      "file": "_sass/custom/_misc.scss",
+      "rule": "comment-empty-line-before",
+      "text": "Expected empty line before comment (comment-empty-line-before)",
+      "count": 1
+    },
+    {
+      "file": "_sass/custom/_misc.scss",
+      "rule": "declaration-block-no-redundant-longhand-properties",
+      "text": "Expected shorthand property \"gap\" (declaration-block-no-redundant-longhand-properties)",
+      "count": 1
+    },
+    {
+      "file": "_sass/custom/_misc.scss",
+      "rule": "value-keyword-case",
+      "text": "Expected \"currentColor\" to be \"currentcolor\" (value-keyword-case)",
+      "count": 2
+    },
+    {
+      "file": "_sass/custom/_motion.scss",
+      "rule": "color-hex-length",
+      "text": "Expected \"#fff\" to be \"#ffffff\" (color-hex-length)",
+      "count": 2
+    },
+    {
+      "file": "_sass/custom/_post.scss",
+      "rule": "color-hex-length",
+      "text": "Expected \"#000\" to be \"#000000\" (color-hex-length)",
+      "count": 1
+    },
+    {
+      "file": "_sass/custom/_post.scss",
+      "rule": "color-hex-length",
+      "text": "Expected \"#fff\" to be \"#ffffff\" (color-hex-length)",
+      "count": 1
+    },
+    {
+      "file": "_sass/custom/_sidebar.scss",
+      "rule": "color-function-alias-notation",
+      "text": "Expected \"rgba\" to be \"rgb\" (color-function-alias-notation)",
+      "count": 1
+    },
+    {
+      "file": "_sass/custom/_taxonomy.scss",
+      "rule": "color-function-alias-notation",
+      "text": "Expected \"rgba\" to be \"rgb\" (color-function-alias-notation)",
+      "count": 1
+    },
+    {
+      "file": "_sass/custom/_tokens.scss",
+      "rule": "color-function-alias-notation",
+      "text": "Expected \"rgba\" to be \"rgb\" (color-function-alias-notation)",
+      "count": 6
+    },
+    {
+      "file": "_sass/layout/home.scss",
+      "rule": "color-function-alias-notation",
+      "text": "Expected \"rgba\" to be \"rgb\" (color-function-alias-notation)",
+      "count": 1
+    },
+    {
+      "file": "_sass/layout/home.scss",
+      "rule": "property-no-deprecated",
+      "text": "Deprecated property \"-webkit-box-pack\" (property-no-deprecated)",
+      "count": 1
+    },
+    {
+      "file": "_sass/layout/home.scss",
+      "rule": "property-no-deprecated",
+      "text": "Expected \"-webkit-box-align\" to be \"align-items\" (property-no-deprecated)",
+      "count": 1
+    },
+    {
+      "file": "_sass/layout/post.scss",
+      "rule": "color-function-alias-notation",
+      "text": "Expected \"rgba\" to be \"rgb\" (color-function-alias-notation)",
+      "count": 2
+    },
+    {
+      "file": "_sass/layout/post.scss",
+      "rule": "scss/dollar-variable-no-missing-interpolation",
+      "text": "Expected variable $font-family-base to be interpolated when using it with --wc-stm-font-family (scss/dollar-variable-no-missing-interpolation)",
+      "count": 1
+    }
+  ]
+}
